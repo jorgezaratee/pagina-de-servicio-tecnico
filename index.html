@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TecnoFix — Catálogo de Servicio Técnico</title>
+  <meta name="description" content="Catálogo profesional de servicios técnicos, reparación de equipos, venta de repuestos y accesorios." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" id="brand-link">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="header-brand-name">TecnoFix</span>
+          <span class="brand-sub">Servicio Técnico</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link active" data-nav="inicio">Inicio</a>
+        <a href="#servicios" class="nav-link" data-nav="servicios">Servicios</a>
+        <a href="#productos" class="nav-link" data-nav="productos">Productos</a>
+        <a href="#contacto" class="nav-link" data-nav="contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-icon-label" id="btn-open-cart" type="button" aria-label="Abrir solicitud de presupuesto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="btn-label-desktop">Presupuesto</span>
+          <span class="badge-count" id="cart-count" hidden>0</span>
+        </button>
+
+        <button class="btn btn-admin" id="btn-open-admin" type="button" aria-label="Abrir panel de administración">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="public-view">
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pill-dot"></span>
+            Diagnóstico rápido y garantía escrita
+          </div>
+          <h1>Soluciones reales para tus <span class="text-accent">equipos</span> y <span class="text-accent">repuestos</span></h1>
+          <p class="hero-desc" id="hero-desc">
+            Reparación profesional de notebooks, PC de escritorio, celulares y consolas. Contamos con repuestos certificados, accesorios y atención personalizada.
+          </p>
+          <div class="hero-ctas">
+            <a href="#servicios" class="btn btn-primary btn-lg">Ver Servicios</a>
+            <a href="#productos" class="btn btn-outline btn-lg">Explorar Productos</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Garantía de 90 días</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Entrega en 24–48 hs</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Repuestos originales</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card-stack">
+            <div class="stat-card">
+              <span class="stat-number" id="hero-services-count">0</span>
+              <span class="stat-label">Servicios técnicos activos</span>
+            </div>
+            <div class="stat-card accent">
+              <span class="stat-number" id="hero-products-count">0</span>
+              <span class="stat-label">Productos y repuestos</span>
+            </div>
+            <div class="stat-card wide">
+              <div class="stat-wide-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="stat-wide-title">Presupuesto sin cargo</div>
+                <div class="stat-wide-sub">Agregá ítems y envianos tu consulta al instante</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="catalog-section" id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Soporte y Reparación</span>
+            <h2>Catálogo de Servicios</h2>
+            <p class="section-sub">Seleccioná los servicios que necesitás para solicitar un turno o presupuesto.</p>
+          </div>
+          <div class="controls-bar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="services-search" placeholder="Buscar servicio..." aria-label="Buscar servicio" />
+            </div>
+            <select id="services-sort" class="select-input" aria-label="Ordenar servicios">
+              <option value="featured">Destacados primero</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="name">Nombre (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-chips" id="services-filters" role="tablist" aria-label="Categorías de servicios"></div>
+        <div class="catalog-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="catalog-section section-alt" id="productos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Repuestos y Accesorios</span>
+            <h2>Catálogo de Productos</h2>
+            <p class="section-sub">Componentes nuevos con garantía oficial y entrega inmediata.</p>
+          </div>
+          <div class="controls-bar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="products-search" placeholder="Buscar producto o marca..." aria-label="Buscar producto" />
+            </div>
+            <select id="products-sort" class="select-input" aria-label="Ordenar productos">
+              <option value="featured">Destacados primero</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="name">Nombre (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-chips" id="products-filters" role="tablist" aria-label="Categorías de productos"></div>
+        <div class="catalog-grid" id="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact / Info Footer -->
+    <footer class="site-footer" id="contacto">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" id="footer-brand-name">TecnoFix</span>
+              <span class="brand-sub">Servicio Técnico</span>
+            </span>
+          </div>
+          <p class="footer-desc">Atención técnica especializada para particulares y empresas. Diagnóstico transparente y repuestos de calidad.</p>
+        </div>
+
+        <div>
+          <h4>Horario de atención</h4>
+          <p id="footer-hours">Lun a Vie: 09:00 – 19:00 hs · Sáb: 09:30 – 13:30 hs</p>
+        </div>
+
+        <div>
+          <h4>Ubicación</h4>
+          <p id="footer-address">Av. San Martín 1245, Local 4</p>
+        </div>
+
+        <div>
+          <h4>Contacto directo</h4>
+          <p id="footer-phone">+54 9 11 5555-0199</p>
+          <p><button class="link-btn" id="footer-admin-link" type="button">Acceso Administrador</button></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <span>© <span id="footer-year"></span> <span id="footer-copy-name">TecnoFix</span>. Todos los derechos reservados.</span>
+          <span class="footer-hint">Datos guardados localmente en este navegador.</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Admin Panel Full View (shown when authenticated) -->
+  <section id="admin-view" class="admin-view" hidden>
+    <div class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div class="admin-title-group">
+          <span class="admin-badge">Panel de Administración</span>
+          <h2 id="admin-business-title">TecnoFix</h2>
+        </div>
+        <div class="admin-topbar-actions">
+          <button class="btn btn-outline" id="btn-admin-back-catalog" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            Ver Catálogo
+          </button>
+          <button class="btn btn-danger-outline" id="btn-admin-logout" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container admin-body">
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Servicios</span>
+          <span class="kpi-value" id="kpi-services">0</span>
+          <span class="kpi-sub" id="kpi-services-active">0 activos</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Productos</span>
+          <span class="kpi-value" id="kpi-products">0</span>
+          <span class="kpi-sub" id="kpi-products-active">0 activos</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Destacados</span>
+          <span class="kpi-value" id="kpi-featured">0</span>
+          <span class="kpi-sub">En catálogo</span>
+        </div>
+        <div class="kpi-card warning">
+          <span class="kpi-label">Stock bajo / agotado</span>
+          <span class="kpi-value" id="kpi-low-stock">0</span>
+          <span class="kpi-sub">Revisar inventario</span>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab active" data-admin-tab="servicios" role="tab" type="button">Servicios</button>
+        <button class="admin-tab" data-admin-tab="productos" role="tab" type="button">Productos</button>
+        <button class="admin-tab" data-admin-tab="config" role="tab" type="button">Configuración</button>
+      </div>
+
+      <!-- Tab: Servicios -->
+      <div class="admin-tab-panel" id="admin-panel-servicios">
+        <div class="admin-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="admin-services-search" placeholder="Filtrar servicios..." />
+          </div>
+          <button class="btn btn-primary" id="btn-add-service" type="button">
+            + Nuevo Servicio
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Categoría</th>
+                <th>Tiempo Est.</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th class="text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-services-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Productos -->
+      <div class="admin-tab-panel" id="admin-panel-productos" hidden>
+        <div class="admin-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="admin-products-search" placeholder="Filtrar productos..." />
+          </div>
+          <button class="btn btn-primary" id="btn-add-product" type="button">
+            + Nuevo Producto
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Stock</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th class="text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Configuración -->
+      <div class="admin-tab-panel" id="admin-panel-config" hidden>
+        <div class="config-grid">
+          <form class="config-card" id="config-form">
+            <h3>Datos del Negocio</h3>
+            <p class="muted">Estos datos se muestran en el encabezado, pie de página y mensaje de WhatsApp.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="cfg-name">Nombre del negocio</label>
+                <input type="text" id="cfg-name" required />
+              </div>
+              <div class="form-field">
+                <label for="cfg-currency">Símbolo de moneda</label>
+                <input type="text" id="cfg-currency" maxlength="5" required />
+              </div>
+              <div class="form-field">
+                <label for="cfg-phone">Teléfono / WhatsApp</label>
+                <input type="text" id="cfg-phone" required />
+              </div>
+              <div class="form-field">
+                <label for="cfg-address">Dirección</label>
+                <input type="text" id="cfg-address" required />
+              </div>
+              <div class="form-field full">
+                <label for="cfg-hours">Horario de atención</label>
+                <input type="text" id="cfg-hours" required />
+              </div>
+              <div class="form-field full">
+                <label for="cfg-desc">Descripción principal (Hero)</label>
+                <textarea id="cfg-desc" rows="3" required></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Guardar configuración</button>
+            </div>
+          </form>
+
+          <div class="config-card">
+            <h3>Respaldo y Datos</h3>
+            <p class="muted">Exportá tu catálogo en formato JSON, importá un respaldo previo o restaurá los datos de ejemplo.</p>
+            <div class="backup-actions">
+              <button type="button" class="btn btn-outline" id="btn-export-json">Exportar catálogo (JSON)</button>
+              <label class="btn btn-outline file-btn">
+                Importar catálogo (JSON)
+                <input type="file" id="input-import-json" accept="application/json" hidden />
+              </label>
+              <button type="button" class="btn btn-danger-outline" id="btn-reset-demo">Restaurar datos de ejemplo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="modal-login" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="modal-header">
+        <h3 id="login-title">Acceso Administración</h3>
+        <button class="icon-close" type="button" data-close="modal-login" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="admin-login-form" class="modal-body">
+        <p class="muted">Ingresá la contraseña para administrar servicios, productos y configuración.</p>
+        <div class="form-field">
+          <label for="admin-password-input">Contraseña</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="admin-password-input"
+              placeholder="••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="pw-toggle" id="btn-toggle-pw" aria-label="Mostrar contraseña">Mostrar</button>
+          </div>
+          <span class="field-error" id="login-error" hidden>Contraseña incorrecta. Intentalo nuevamente.</span>
+        </div>
+        <div class="modal-footer-inline">
+          <button type="button" class="btn btn-ghost" data-close="modal-login">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Ingresar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Create/Edit Modal -->
+  <div class="modal-backdrop" id="modal-item" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+      <div class="modal-header">
+        <h3 id="item-modal-title">Nuevo Ítem</h3>
+        <button class="icon-close" type="button" data-close="modal-item" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="item-form" class="modal-body">
+        <input type="hidden" id="item-id" />
+        <input type="hidden" id="item-type" />
+
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="item-name">Nombre *</label>
+            <input type="text" id="item-name" required placeholder="Ej: Cambio de pantalla OLED" />
+          </div>
+
+          <div class="form-field">
+            <label for="item-category">Categoría *</label>
+            <input type="text" id="item-category" list="category-suggestions" required placeholder="Ej: Celulares" />
+            <datalist id="category-suggestions"></datalist>
+          </div>
+
+          <div class="form-field">
+            <label for="item-price">Precio *</label>
+            <input type="number" id="item-price" min="0" step="0.01" required placeholder="0" />
+          </div>
+
+          <div class="form-field" id="field-duration">
+            <label for="item-duration">Tiempo estimado</label>
+            <input type="text" id="item-duration" placeholder="Ej: 24 hs" />
+          </div>
+
+          <div class="form-field" id="field-stock" hidden>
+            <label for="item-stock">Stock disponible</label>
+            <input type="number" id="item-stock" min="0" step="1" placeholder="10" />
+          </div>
+
+          <div class="form-field" id="field-brand" hidden>
+            <label for="item-brand">Marca / SKU</label>
+            <input type="text" id="item-brand" placeholder="Ej: Kingston · SNV2S" />
+          </div>
+
+          <div class="form-field">
+            <label for="item-badge">Etiqueta (opcional)</label>
+            <input type="text" id="item-badge" placeholder="Ej: Popular, Nuevo, Expreso" />
+          </div>
+
+          <div class="form-field full">
+            <label for="item-image">URL de imagen (opcional)</label>
+            <input type="url" id="item-image" placeholder="https://ejemplo.com/imagen.jpg" />
+          </div>
+
+          <div class="form-field full">
+            <label for="item-description">Descripción *</label>
+            <textarea id="item-description" rows="3" required placeholder="Describí brevemente qué incluye el servicio o las características del producto."></textarea>
+          </div>
+
+          <div class="form-field full checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="item-active" checked />
+              <span>Visible / Disponible en catálogo</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="item-featured" />
+              <span>Marcar como destacado</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer-inline">
+          <button type="button" class="btn btn-ghost" data-close="modal-item">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-item">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cart / Quote Drawer -->
+  <div class="drawer-backdrop" id="drawer-cart" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="drawer-header">
+        <div>
+          <h3 id="cart-title">Solicitud de Presupuesto</h3>
+          <p class="muted small">Revisá los ítems seleccionados</p>
+        </div>
+        <button class="icon-close" type="button" data-close="drawer-cart" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="drawer-body" id="cart-items-container"></div>
+      <div class="drawer-footer">
+        <div class="cart-total-row">
+          <span>Total estimado</span>
+          <strong id="cart-total">$0</strong>
+        </div>
+        <div class="form-field">
+          <input type="text" id="quote-customer-name" placeholder="Tu nombre (opcional)" />
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-outline" id="btn-copy-quote">Copiar resumen</button>
+          <button type="button" class="btn btn-primary" id="btn-whatsapp-quote">Enviar por WhatsApp</button>
+        </div>
+        <button type="button" class="link-btn danger-text" id="btn-clear-cart">Vaciar selección</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
